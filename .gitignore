@@ -1,0 +1,31 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*.so
+
+# Data — NEVER commit raw or derived patient data
+*.vital
+*.parquet
+*.csv
+*.pkl
+*.pickle
+*.npy
+*.npz
+data/
+processed/
+
+# Model weights / large artifacts
+*.pth
+*.ckpt
+*.joblib
+
+# Outputs
+outputs/
+figures/
+*.log
+
+# OS / editor
+.DS_Store
+.ipynb_checkpoints/
+.vscode/
+.idea/
