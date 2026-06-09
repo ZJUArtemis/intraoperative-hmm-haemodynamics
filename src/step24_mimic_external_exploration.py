@@ -1,4 +1,4 @@
-#!/home/lxk/anaconda3/envs/ana/bin/python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 Script: step24_mimic_external_exploration.py
@@ -17,8 +17,8 @@ import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 
-WORK = Path('/home/lxk/vitaldb/analysis/topic8_frailty_state')
-MIMIC = Path('/home/lxk/vitaldb/mimic/data/physionet.org/files/mimiciv/3.1')
+WORK = Path(__file__).resolve().parents[1]
+MIMIC = Path('data/mimic/physionet.org/files/mimiciv/3.1')
 
 CARD_PAT = r'cabg|coronary artery bypass|valve|transplant|heart assist|aortic valve|mitral valve|tricuspid|pulmonary valve|cardiac pacemaker|defibrillator|endovascular replacement of aortic valve|open heart|extracorporeal circulation|coronary angioplasty|coronary stent'
 COVARS = ['age', 'sex_male', 'emergency_adm', 'first_careunit_TSICU', 'first_careunit_MICU_SICU', 'first_careunit_Neuro_SICU']

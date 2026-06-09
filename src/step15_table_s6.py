@@ -1,4 +1,4 @@
-#!/home/lxk/anaconda3/envs/ana/bin/python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 step15_table_s6.py | Topic 8 | Compute Supplementary Table S6:
@@ -14,7 +14,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 from sklearn.preprocessing import StandardScaler
 
-WORK = Path("/home/lxk/vitaldb/analysis/topic8_frailty_state")
+WORK = Path(__file__).resolve().parents[1]
 OUT  = WORK / "outputs" / "metrics"
 OUT.mkdir(parents=True, exist_ok=True)
 

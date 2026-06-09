@@ -29,7 +29,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
 
-WORK = Path("/home/lxk/vitaldb/analysis/topic8_frailty_state")
+WORK = Path(__file__).resolve().parents[1]
 OUT_DIR = WORK / "outputs" / "metrics"
 LOG_DIR = WORK / "outputs" / "logs"
 MODELS_DIR = WORK / "models"

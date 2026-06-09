@@ -1,4 +1,4 @@
-#!/home/lxk/anaconda3/envs/ana/bin/python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 Expanded-adjustment and full-cohort descriptive association analyses for v15.
@@ -23,7 +23,7 @@ import statsmodels.api as sm
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler as SKScaler
 
-WORK = Path('/home/lxk/vitaldb/analysis/topic8_frailty_state')
+WORK = Path(__file__).resolve().parents[1]
 OUT_DIR = WORK / 'outputs' / 'metrics'
 LOG_DIR = WORK / 'outputs' / 'logs'
 LOG_DIR.mkdir(parents=True, exist_ok=True)

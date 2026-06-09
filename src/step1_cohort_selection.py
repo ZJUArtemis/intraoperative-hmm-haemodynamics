@@ -1,4 +1,4 @@
-#!/home/lxk/anaconda3/envs/ana/bin/python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 Script: step1_cohort_selection.py | Topic: 8 | Purpose: Cohort selection for HMM frailty state analysis
@@ -11,8 +11,8 @@ import pandas as pd
 import vitaldb
 
 # === PATH SAFETY ===
-RAW_DATA = Path("/home/lxk/vitaldb/physionet.org")
-WORK = Path("/home/lxk/vitaldb/analysis/topic8_frailty_state")
+RAW_DATA = Path("data/physionet.org")
+WORK = Path(__file__).resolve().parents[1]
 
 def safe_path(p):
     assert not str(Path(p).resolve()).startswith(str(RAW_DATA.resolve()))
@@ -36,7 +36,7 @@ def main():
     # Load all clinical data
     logging.info("Loading VitalDB clinical data...")
     # Load clinical data from local CSV (no login required)
-    clinical_path = Path('/home/lxk/vitaldb/physionet.org/files/vitaldb/1.0.0/clinical_data.csv')
+    clinical_path = Path('data/physionet.org/files/vitaldb/1.0.0/clinical_data.csv')
     cases = pd.read_csv(clinical_path)
     # Ensure numeric types
     for col in ['age', 'opstart', 'opend', 'icu_days']:

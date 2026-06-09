@@ -1,4 +1,4 @@
-#!/home/lxk/anaconda3/envs/ana/bin/python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 Script: step10_v3_analyses.py | Topic: 8 | Purpose: v3 supplementary analyses
@@ -19,7 +19,7 @@ import statsmodels.api as sm
 from sklearn.metrics import roc_auc_score, roc_curve
 from sklearn.calibration import calibration_curve
 
-WORK = Path("/home/lxk/vitaldb/analysis/topic8_frailty_state")
+WORK = Path(__file__).resolve().parents[1]
 OUT  = WORK / "outputs" / "metrics"
 FIG  = WORK / "submission_package" / "supplementary"
 

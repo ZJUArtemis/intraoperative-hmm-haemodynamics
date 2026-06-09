@@ -15,7 +15,7 @@ from sklearn.metrics import roc_auc_score, roc_curve
 from sklearn.preprocessing import StandardScaler
 
 
-WORK = Path("/home/lxk/vitaldb/analysis/topic8_frailty_state")
+WORK = Path(__file__).resolve().parents[1]
 OUT = WORK / "outputs"
 MET = OUT / "metrics"
 FIG = OUT / "figures"

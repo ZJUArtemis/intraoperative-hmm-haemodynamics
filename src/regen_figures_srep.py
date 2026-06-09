@@ -1,4 +1,4 @@
-#!/home/lxk/anaconda3/envs/ana/bin/python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 Script: regen_figures_srep.py | Topic: 8 | Purpose: Regenerate all figures per Scientific Reports specifications
@@ -76,8 +76,8 @@ C = {
 STATE_COLORS = {'Stable': C['green'], 'Lower-pressure': C['blue'], 'Volatile': C['red']}
 
 # ── Paths ──
-RAW_DATA = Path("/home/lxk/vitaldb/physionet.org")
-WORK     = Path("/home/lxk/vitaldb/analysis/topic8_frailty_state")
+RAW_DATA = Path("data/physionet.org")
+WORK     = Path(__file__).resolve().parents[1]
 MET      = WORK / "outputs" / "metrics"
 FIG_DIR      = WORK / "submission_package" / "figures"
 SREP_FIG_DIR = WORK / "srep_submission" / "figures"

@@ -1,4 +1,4 @@
-#!/home/lxk/anaconda3/envs/ana/bin/python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 Script: step14_v6_sensitivity_ors.py | Topic: 8
@@ -28,8 +28,8 @@ from sklearn.preprocessing import StandardScaler
 
 warnings.filterwarnings('ignore')
 
-RAW_DATA = Path("/home/lxk/vitaldb/physionet.org")
-WORK = Path("/home/lxk/vitaldb/analysis/topic8_frailty_state")
+RAW_DATA = Path("data/physionet.org")
+WORK = Path(__file__).resolve().parents[1]
 OUT  = WORK / "outputs" / "metrics"
 LOGS = WORK / "outputs" / "logs"
 

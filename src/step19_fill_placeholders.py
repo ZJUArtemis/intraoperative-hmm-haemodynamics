@@ -1,4 +1,4 @@
-#!/home/lxk/anaconda3/envs/ana/bin/python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 Script: step19_fill_placeholders.py | Topic: 8
@@ -7,8 +7,8 @@ Purpose: Fill bootstrap placeholder values in v14 .tex files and recompile PDFs
 import json, subprocess
 from pathlib import Path
 
-WORK = Path("/home/lxk/vitaldb/analysis/topic8_frailty_state")
-V14  = Path("/home/lxk/vitaldb/analysis/topic8_frailty_state/final_submission/submitted_latex_packages/v14")
+WORK = Path(__file__).resolve().parents[1]
+V14  = Path("final_submission/submitted_latex_packages/v14")
 RESULTS = WORK / "outputs" / "metrics" / "step18_fullpipeline_bootstrap.json"
 
 if not RESULTS.exists():

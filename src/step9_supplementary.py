@@ -1,4 +1,4 @@
-#!/home/lxk/anaconda3/envs/ana/bin/python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 Script: step9_supplementary.py | Topic: 8 | Purpose: Generate all supplementary figures and tables
@@ -33,8 +33,8 @@ CB = {
     'red':'#D55E00','purple':'#CC79A7','sky':'#56B4E9','gray':'#999999',
 }
 
-RAW_DATA = Path("/home/lxk/vitaldb/physionet.org")
-WORK     = Path("/home/lxk/vitaldb/analysis/topic8_frailty_state")
+RAW_DATA = Path("data/physionet.org")
+WORK     = Path(__file__).resolve().parents[1]
 SUPP_DIR = WORK / "submission_package" / "supplementary"
 SUPP_DIR.mkdir(parents=True, exist_ok=True)
 

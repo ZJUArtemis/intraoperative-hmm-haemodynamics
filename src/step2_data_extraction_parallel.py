@@ -1,4 +1,4 @@
-#!/home/lxk/anaconda3/envs/ana/bin/python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 Script: step2_data_extraction_parallel.py | Topic: 8 | Purpose: Parallel extraction of vital signs (4 workers)
@@ -12,8 +12,8 @@ import pandas as pd
 import vitaldb
 
 # === PATH SAFETY ===
-RAW_DATA = Path("/home/lxk/vitaldb/physionet.org")
-WORK = Path("/home/lxk/vitaldb/analysis/topic8_frailty_state")
+RAW_DATA = Path("data/physionet.org")
+WORK = Path(__file__).resolve().parents[1]
 
 def safe_path(p):
     assert not str(Path(p).resolve()).startswith(str(RAW_DATA.resolve()))
@@ -28,7 +28,7 @@ def init_log(out_dir, name):
         handlers=[logging.FileHandler(lf), logging.StreamHandler()])
     return lf
 
-VITAL_DIR = Path("/home/lxk/vitaldb/physionet.org/files/vitaldb/1.0.0/vital_files")
+VITAL_DIR = Path("data/physionet.org/files/vitaldb/1.0.0/vital_files")
 TRACK_NAMES = ['Solar8000/ART_MBP', 'Solar8000/HR', 'Solar8000/ART_SBP',
                'Solar8000/ART_DBP', 'Solar8000/SPO2']
 

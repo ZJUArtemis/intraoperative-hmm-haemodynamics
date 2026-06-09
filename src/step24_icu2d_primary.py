@@ -1,4 +1,4 @@
-#!/home/lxk/anaconda3/envs/ana/bin/python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 Script: step24_icu2d_primary.py  |  Topic: 8  |  Purpose: Full reanalysis with ICU≥2d outcome
@@ -62,8 +62,8 @@ import shap
 
 warnings.filterwarnings("ignore")
 
-RAW_DATA = Path("/home/lxk/vitaldb/physionet.org")
-WORK     = Path("/home/lxk/vitaldb/analysis/topic8_frailty_state")
+RAW_DATA = Path("data/physionet.org")
+WORK     = Path(__file__).resolve().parents[1]
 assert not str(WORK.resolve()).startswith(str(RAW_DATA.resolve()))
 
 OUT_M = WORK / "outputs" / "metrics"

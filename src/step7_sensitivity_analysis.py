@@ -1,4 +1,4 @@
-#!/home/lxk/anaconda3/envs/ana/bin/python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 Script: step7_sensitivity_analysis.py | Topic: 8 | Purpose: Sensitivity analysis using K=3 as primary model + alternative Frail definitions
@@ -17,8 +17,8 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-RAW_DATA = Path("/home/lxk/vitaldb/physionet.org")
-WORK     = Path("/home/lxk/vitaldb/analysis/topic8_frailty_state")
+RAW_DATA = Path("data/physionet.org")
+WORK     = Path(__file__).resolve().parents[1]
 
 def safe_path(p):
     assert not str(Path(p).resolve()).startswith(str(RAW_DATA.resolve()))
@@ -198,7 +198,7 @@ def main():
     if 'PP' not in df.columns and 'SBP' in df.columns:
         df['PP'] = df['SBP'] - df['DBP']
 
-    clinical_path = Path('/home/lxk/vitaldb/physionet.org/files/vitaldb/1.0.0/clinical_data.csv')
+    clinical_path = Path('data/physionet.org/files/vitaldb/1.0.0/clinical_data.csv')
     clin = pd.read_csv(clinical_path)
     for col in ['age','opstart','opend','icu_days']:
         clin[col] = pd.to_numeric(clin[col], errors='coerce')

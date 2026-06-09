@@ -1,4 +1,4 @@
-#!/home/lxk/anaconda3/envs/ana/bin/python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 Script: step23_v2_fixed.py  |  Topic: 8  |  Purpose: MIMIC-IV external validation (v2)
@@ -65,9 +65,9 @@ from sklearn.linear_model import LogisticRegression
 warnings.filterwarnings("ignore")
 
 # ── Paths ──────────────────────────────────────────────────────────────────────
-RAW_DATA = Path("/home/lxk/vitaldb/physionet.org")
-WORK     = Path("/home/lxk/vitaldb/analysis/topic8_frailty_state")
-MIMIC    = Path("/home/lxk/vitaldb/mimic/data/physionet.org/files/mimiciv/3.1")
+RAW_DATA = Path("data/physionet.org")
+WORK     = Path(__file__).resolve().parents[1]
+MIMIC    = Path("data/mimic/physionet.org/files/mimiciv/3.1")
 
 assert not str(WORK.resolve()).startswith(str(RAW_DATA.resolve())), "FATAL: write to RAW_DATA!"
 

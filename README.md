@@ -20,6 +20,12 @@ the PhysioNet Credentialed Health Data License:
 <https://physionet.org/content/vitaldb/1.0.0/>. Access the data via the `vitaldb`
 Python client (see `requirements.txt`).
 
+The scripts resolve their own location (so they can be run from anywhere) and expect
+any locally downloaded data under a relative `data/` directory at the repository root
+(e.g. `data/physionet.org/...`). Adjust the `RAW_DATA` path near the top of a script
+if your local layout differs. The `data/` directory is git-ignored and never
+committed.
+
 ## Installation
 
 ```bash

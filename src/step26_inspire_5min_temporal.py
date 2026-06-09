@@ -1,4 +1,4 @@
-#!/home/lxk/anaconda3/envs/ana/bin/python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 Script: step26_inspire_5min_temporal.py | Topic: 8
@@ -36,9 +36,9 @@ from sklearn.metrics import brier_score_loss, roc_auc_score
 from sklearn.preprocessing import StandardScaler
 
 
-RAW_DATA = Path("/home/lxk/vitaldb/physionet.org")
-WORK = Path("/home/lxk/vitaldb/analysis/topic8_frailty_state")
-INSPIRE = Path("/home/lxk/vitaldb/inspire/physionet.org/files/inspire/1.3")
+RAW_DATA = Path("data/physionet.org")
+WORK = Path(__file__).resolve().parents[1]
+INSPIRE = Path("data/inspire/physionet.org/files/inspire/1.3")
 
 DEV_CLIN = WORK / "outputs" / "metrics" / "eligible_cases_with_info.csv"
 DEV_SPLIT = WORK / "outputs" / "metrics" / "train_test_split.json"

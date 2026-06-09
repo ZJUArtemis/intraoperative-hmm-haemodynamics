@@ -1,4 +1,4 @@
-#!/home/lxk/anaconda3/envs/ana/bin/python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 Script: regen_fig6_optionab.py | Topic: 8 | Purpose: Regenerate Fig 6 for Option A+B
@@ -22,8 +22,8 @@ import statsmodels.api as sm
 from scipy import stats
 
 # === PATH SAFETY ===
-RAW_DATA = Path("/home/lxk/vitaldb/physionet.org")
-WORK = Path("/home/lxk/vitaldb/analysis/topic8_frailty_state")
+RAW_DATA = Path("data/physionet.org")
+WORK = Path(__file__).resolve().parents[1]
 OUT = WORK / "outputs" / "metrics"
 FIG = WORK / "outputs" / "figures"
 

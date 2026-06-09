@@ -1,4 +1,4 @@
-#!/home/lxk/anaconda3/envs/ana/bin/python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 Script: step23_mimic_external_validation.py
@@ -42,8 +42,8 @@ from sklearn.linear_model import LogisticRegression
 
 warnings.filterwarnings("ignore")
 
-WORK = Path("/home/lxk/vitaldb/analysis/topic8_frailty_state")
-MIMIC = Path("/home/lxk/vitaldb/mimic/data/physionet.org/files/mimiciv/3.1")
+WORK = Path(__file__).resolve().parents[1]
+MIMIC = Path("data/mimic/physionet.org/files/mimiciv/3.1")
 
 SURG_SERVICES = {"SURG", "ORTHO", "NSURG", "TRAUM", "GYN", "GU", "TSURG", "PSURG", "ENT", "DENT", "EYE"}
 CAREUNITS = {

@@ -7,7 +7,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 warnings.filterwarnings('ignore')
 
-WORK = Path('/home/lxk/vitaldb/analysis/topic8_frailty_state')
+WORK = Path(__file__).resolve().parents[1]
 feat_df = pd.read_parquet(WORK / 'outputs/features/features_1min.parquet')
 clin = pd.read_csv(WORK / 'outputs/metrics/eligible_cases_with_info.csv').drop_duplicates('caseid')
 with open(WORK / 'outputs/metrics/train_test_split.json') as f:

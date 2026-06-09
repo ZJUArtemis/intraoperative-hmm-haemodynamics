@@ -1,4 +1,4 @@
-#!/home/lxk/anaconda3/envs/ana/bin/python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 step28_v18_supplementary.py — Generate supplementary materials for v18 manuscript.
@@ -28,7 +28,7 @@ from hmmlearn import hmm
 
 warnings.filterwarnings("ignore")
 
-WORK = Path("/home/lxk/vitaldb/analysis/topic8_frailty_state")
+WORK = Path(__file__).resolve().parents[1]
 OUT_DIR = WORK / "outputs" / "metrics"
 FIG_DIR = WORK / "final_submission" / "submitted_latex_packages" / "v18" / "supplementary" / "figures"
 MODELS_DIR = WORK / "models"
