@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Script: regen_figures_srep.py | Topic: 8 | Purpose: Regenerate all figures per Scientific Reports specifications
+Script: regen_figures.py | Topic: 8 | Purpose: Regenerate all manuscript figures to publication specifications
   - Font: Nimbus Sans (Arial-equivalent), axis labels 6pt, panel labels 8pt bold
   - DPI: 1000 (line art / graphs)
   - Max width: 7.2in (double-column) or 3.5in (single-column)
@@ -38,7 +38,7 @@ for _p in [
     if os.path.exists(_p):
         fm.fontManager.addfont(_p)
 
-# ── Scientific Reports figure style ──
+# ── Publication figure style ──
 plt.rcParams.update({
     'font.family':       'Nimbus Sans',
     'font.size':          6,
@@ -80,9 +80,7 @@ RAW_DATA = Path("data/physionet.org")
 WORK     = Path(__file__).resolve().parents[1]
 MET      = WORK / "outputs" / "metrics"
 FIG_DIR      = WORK / "submission_package" / "figures"
-SREP_FIG_DIR = WORK / "srep_submission" / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
-SREP_FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 SAVE_KW = dict(dpi=1000, bbox_inches='tight', facecolor='white', transparent=False)
 
@@ -106,7 +104,7 @@ def safe_save(fig, name):
     else:
         img = img.convert('RGB')
     # Save to both output directories
-    for dest_dir in [FIG_DIR, SREP_FIG_DIR]:
+    for dest_dir in [FIG_DIR]:
         p = dest_dir / name
         assert not str(p.resolve()).startswith(str(RAW_DATA.resolve()))
         img.save(p, dpi=(1000, 1000))
@@ -868,7 +866,7 @@ def make_suppfig1(d):
 # Main
 # ════════════════════════════════════════════════════════════════════
 def main():
-    logging.info("=== Scientific Reports figure regeneration ===")
+    logging.info("=== Manuscript figure regeneration ===")
     logging.info(f"Output directory: {FIG_DIR}")
 
     d = load_shared()
@@ -892,7 +890,7 @@ def main():
     gc.collect()
 
     logging.info("=== All figures generated ===")
-    for dest_dir in [FIG_DIR, SREP_FIG_DIR]:
+    for dest_dir in [FIG_DIR]:
         logging.info(f"--- {dest_dir} ---")
         for f in sorted(dest_dir.glob("Fig*.png")):
             size_kb = f.stat().st_size // 1024
